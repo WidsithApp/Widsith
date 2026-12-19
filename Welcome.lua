@@ -70,6 +70,9 @@ end
 -- What changed, by version. The About page lists every note; chat only those marked chat,
 -- for what a player may act on or what changes how things work.
 local NOTES = {
+  ["0.7.2"] = {
+    { "Retail 12.1.7 no longer lists Widsith as out of date, and WoW Forever 1.60.2 won't when it arrives" },
+  },
   ["0.7.1"] = {
     { "The two played-time lines the game prints when Widsith asks for your played time, at a login or a reload, are no longer hidden", chat = true },
     { "A fault closing the save reminder is answered in chat, like every other click, rather than raised as an error" },
@@ -109,10 +112,13 @@ function WJ.tellNews()
   if account.seenVersion == nil and not account.usedBefore then
     block(WELCOME)
   else
+    -- The heading only above a point: a version with nothing for chat says it is installed.
     local points = { NAME .. " " .. version .. " is installed." }
-    if NOTES[version] then points[#points + 1] = "What's new:" end
     for _, note in ipairs(NOTES[version] or {}) do
-      if note.chat then points[#points + 1] = BULLET .. note[1] end
+      if note.chat then
+        if #points == 1 then points[2] = "What's new:" end
+        points[#points + 1] = BULLET .. note[1]
+      end
     end
     block(points)
   end
