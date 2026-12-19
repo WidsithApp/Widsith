@@ -2,6 +2,11 @@
 
 Each version of Widsith, newest first, with the date it was handed out. The addon only ever records, so a change here is to what it records or to what you see in game.
 
+## 0.7.2 · 2026-12-20
+
+- Retail's 12.1.7 no longer lists Widsith as out of date.
+- WoW Forever's next patch, 1.60.2, won't list Widsith as out of date when it arrives. Nothing changes in what is recorded.
+
 ## 0.7.1 · 2026-11-21
 
 - After a reload, chat says one line, that the recording is saved. It used to say that Widsith was recording as well. When recording is stopped on the character, it says that instead.

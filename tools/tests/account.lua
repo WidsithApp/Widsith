@@ -122,7 +122,25 @@ test("the welcome is said once, at the first login on the account", function(gam
   expect(not game.said("Thank you for installing"), "the welcome was said again on another character")
 end)
 
+test("a version with nothing for chat says only that it is installed, and the About page keeps its notes", function(game)
+  game.version = "0.7.2"
+  game.saved = { WidsithAccount = { settings = {}, seenVersion = "0.7.1" } }
+  game.login()
+  game.advance(4)
+  local said = chatSince(game, 0)
+  eq(#said, 3, "chat messages at the login: the rule, the news, the rule")
+  eq(said[2], "Widsith 0.7.2 is installed.", "the news: the version alone, with no What's new heading over nothing")
+  eq(#game.addon.whatsNew(), 1, "the About page's notes")
+  local texts = {}
+  for _, r in ipairs(game.panelRow("About").frame.regions) do texts[#texts + 1] = r.text end
+  local joined = table.concat(texts, "\n")
+  expect(joined:find("What's new in 0.7.2", 1, true), "the About page has no What's new heading")
+  expect(joined:find("no longer lists Widsith as out of date", 1, true), "the About page doesn't list the note")
+end)
+
 test("a new version is announced once per account as one message listing what changed, not as a welcome", function(game)
+  -- 0.7.1, a version whose notes carry a point for chat and more for the About page.
+  game.version = "0.7.1"
   game.saved = { WidsithAccount = { settings = {}, seenVersion = "0.6.3" } }
   -- Said as the world is entered, in the place of the recorder's own "is recording" line: a rule,
   -- the block, a rule, three messages.
